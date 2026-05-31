@@ -113,6 +113,8 @@ export interface SiteConfig {
     header?: Header;
     footer?: Footer;
     titleSuffix?: string;
+    siteName?: string;
+    googleSiteVerification?: string;
 }
 
 export interface Slug {

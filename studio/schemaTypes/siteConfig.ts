@@ -45,6 +45,20 @@ export default defineType({
       type: 'string',
       group: 'seo',
     }),
+    defineField({
+      name: 'siteName',
+      title: 'Site Name',
+      description: 'Used in og:site_name and JSON-LD. Usually the brand name, e.g. "Classes Place".',
+      type: 'string',
+      group: 'seo',
+    }),
+    defineField({
+      name: 'googleSiteVerification',
+      title: 'Google Search Console verification code',
+      description: 'Paste only the content value from the <meta name="google-site-verification"> tag.',
+      type: 'string',
+      group: 'seo',
+    }),
   ],
   preview: {
     select: {

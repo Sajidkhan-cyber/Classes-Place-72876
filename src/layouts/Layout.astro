@@ -18,8 +18,10 @@ const { addTitleSuffix, description, image } = Astro.props;
 const configData: SiteConfig = (await fetchData()) || {};
 const titleSuffix = configData.titleSuffix && addTitleSuffix !== false ? configData.titleSuffix : undefined;
 const title = [Astro.props.title, titleSuffix].filter(Boolean).join(' | ');
+const siteName = configData.siteName ?? configData.titleSuffix ?? title;
 const resolvedImage = image?.src ? { src: new URL(image.src, Astro.site).toString() } : undefined;
 const canonicalURL = new URL(Astro.request.url, Astro.site);
+const isHomepage = canonicalURL.pathname === '/' || canonicalURL.pathname === '';
 
 /**
  * Enforce some standard canonical URL formatting across the site.
@@ -29,11 +31,40 @@ function formatCanonicalURL(url: string | URL) {
     const hasQueryParams = path.includes('?');
     // If there are query params, make sure the URL has no trailing slash
     if (hasQueryParams) {
-        path.replace(/\/?$/, '');
+        return path.replace(/\/?(\?)/, '$1');
     }
     // otherwise, canonical URL always has a trailing slash
-    return path.replace(/\/?$/, hasQueryParams ? '' : '/');
+    return path.replace(/\/?$/, '/');
 }
+
+const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebSite",
+            "@id": `${Astro.site}#website`,
+            "url": Astro.site?.toString(),
+            "name": siteName,
+            "inLanguage": "en-US"
+        },
+        {
+            "@type": "WebPage",
+            "@id": formatCanonicalURL(canonicalURL),
+            "url": formatCanonicalURL(canonicalURL),
+            "name": title,
+            ...(description ? { "description": description } : {}),
+            "isPartOf": { "@id": `${Astro.site}#website` },
+            "inLanguage": "en-US"
+        },
+        ...(isHomepage ? [{
+            "@type": "Organization",
+            "@id": `${Astro.site}#organization`,
+            "name": siteName,
+            "url": Astro.site?.toString(),
+            ...(configData.favicon?.src ? { "logo": configData.favicon.src } : {})
+        }] : [])
+    ]
+};
 ---
 
 <!doctype html>
@@ -43,7 +74,9 @@ function formatCanonicalURL(url: string | URL) {
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <title>{title}</title>
-        <meta name="generator" content={Astro.generator} />
+        {configData.googleSiteVerification && (
+            <meta name="google-site-verification" content={configData.googleSiteVerification} />
+        )}
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,20 +89,26 @@ function formatCanonicalURL(url: string | URL) {
 
         <!-- Page Metadata -->
         <link rel="canonical" href={formatCanonicalURL(canonicalURL)} />
-        <meta name="description" content={description} />
+        {description && <meta name="description" content={description} />}
 
         <!-- Open Graph / Facebook -->
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:site_name" content={siteName} />
         <meta property="og:url" content={formatCanonicalURL(canonicalURL)} />
         <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
+        {description && <meta property="og:description" content={description} />}
         {resolvedImage?.src && <meta property="og:image" content={resolvedImage.src} />}
 
         <!-- X/Twitter -->
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content={formatCanonicalURL(canonicalURL)} />
         <meta property="twitter:title" content={title} />
-        <meta property="twitter:description" content={description} />
+        {description && <meta property="twitter:description" content={description} />}
         {resolvedImage?.src && <meta property="twitter:image" content={resolvedImage.src} />}
+
+        <!-- JSON-LD Structured Data -->
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     </head>
     <body class="antialiased">
         <Header {...configData.header} data-sb-field-path={`${configData._id}:header`} />

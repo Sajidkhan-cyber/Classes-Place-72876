@@ -1,19 +1,6 @@
-import { client } from '@utils/sanity-client';
-import { IMAGE } from './blocks';
-
-const CONFIG_QUERY_OBJ = `{
-  _id,
-  "favicon": {
-    "src": favicon.asset->url
-  },
-  header {
-    ...,
-    logo ${IMAGE}
-  },
-  footer,
-  titleSuffix
-}`;
+// Site-wide settings (header, footer, favicon) live in src/content-data/site.json.
+import site from '../content-data/site.json';
 
 export async function fetchData() {
-    return await client.fetch(`*[_type == "siteConfig"][0] ${CONFIG_QUERY_OBJ}`);
+    return site;
 }

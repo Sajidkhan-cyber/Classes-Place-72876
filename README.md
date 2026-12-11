@@ -1,3 +1,41 @@
+# Classes Place website
+
+A static Astro site. Content is stored in the repo, no CMS account is needed.
+
+## Editing content
+
+- Page text, sections, buttons and images: `src/content-data/pages.json`
+- Header, footer, site title and favicon: `src/content-data/site.json`
+- Images: put files in `public/images/` and refer to them as `/images/<file>`
+
+## Run locally
+
+```txt
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # outputs the finished site to dist/
+```
+
+## Deploying to Hostinger
+
+Every push to `main` builds the site and uploads `dist/` over SSH
+(`.github/workflows/deploy-hostinger.yml`). Add these under
+GitHub -> Settings -> Secrets and variables -> Actions:
+
+| Secret | Example |
+| :-- | :-- |
+| `SSH_HOST` | server IP from hPanel -> SSH Access |
+| `SSH_PORT` | `65002` |
+| `SSH_USER` | your `u...` username |
+| `SSH_PRIVATE_KEY` | private key; add its public key in hPanel -> SSH Access -> SSH keys |
+| `REMOTE_PATH` | `domains/yourdomain.com/public_html` |
+
+Optional variable `SITE_URL` (e.g. `https://yourdomain.com`) fixes canonical/social links.
+
+---
+
+_Original template notes below (Sanity CMS setup is no longer required)._
+
 # Astro Netlify Sanity Starter
 
 ![Astro Netlify Sanity Starter](https://assets.stackbit.com/docs/astro-sanity-starter-thumb.jpg)

@@ -1,0 +1,367 @@
+[
+  {
+    "_id": "a59d87e4-e3ff-4929-acc1-d67b1808d36c",
+    "slug": {
+      "_type": "slug",
+      "current": "/"
+    },
+    "title": "Home",
+    "metaTitle": "Page title",
+    "metaDescription": null,
+    "socialImage": {
+      "src": null
+    },
+    "sections": [
+      {
+        "_key": "ffd48399ac15",
+        "_type": "heroSection",
+        "backgroundImage": {
+          "_type": "backgroundImage",
+          "image": {
+            "src": "/images/ad2949807a385f86231fe318b780cba2179c3f76-1600x900.jpg"
+          },
+          "opacity": 40
+        },
+        "body": "At **AI Company**, we believe in the transformative power of artificial intelligence. Our cutting-edge AI solutions are designed to elevate your business operations, enhance decision-making, and drive unprecedented growth.\n",
+        "cta": [
+          {
+            "_key": "394c1d247138",
+            "_type": "actionButton",
+            "label": "Learn more",
+            "theme": "primary",
+            "url": "/"
+          },
+          {
+            "_key": "46bccebaf11f",
+            "_type": "actionButton",
+            "label": "Request demo",
+            "theme": "accent",
+            "url": "/"
+          }
+        ],
+        "heading": "Revolutionise Your Business with AI-Powered Solutions",
+        "theme": "dark",
+        "width": "inset"
+      },
+      {
+        "_key": "9e1464e2546a",
+        "_type": "cardsSection",
+        "body": "Experience the Future of Business with Our Cutting-Edge AI Solutions.\n",
+        "heading": "Why Choose Us?",
+        "items": [
+          {
+            "_key": "2d948f0fc0ea",
+            "_type": "card",
+            "badge": {
+              "_type": "badge",
+              "label": "PERFORMANCE",
+              "theme": "accent"
+            },
+            "body": "At **AI Company**, we pride ourselves on leveraging the latest advancements in **artificial intelligence** and **machine learning**. Our research and development team is constantly innovating to bring you cutting-edge solutions that keep you ahead of the competition.\n",
+            "cta": [
+              {
+                "_key": "52b0589c-fde6-4ee2-9a36-a4205bd7fdac",
+                "_type": "actionLink",
+                "label": "Learn more",
+                "url": "/"
+              }
+            ],
+            "hasBorder": true,
+            "heading": "State-of-the-Art Technology",
+            "image": {
+              "src": "/images/738bd4c74451236169ced4c49094b140ed4e207c-860x460.jpg",
+              "dimensions": {
+                "width": 860,
+                "height": 460
+              },
+              "alt": "Alt text for the image"
+            }
+          },
+          {
+            "_key": "1ae838abc7ca",
+            "_type": "card",
+            "badge": {
+              "_type": "badge",
+              "label": "EXPAND",
+              "theme": "primary"
+            },
+            "body": "Whether you're a small startup or a large enterprise, our AI solutions are designed to scale with your business. We ensure that as your business evolves, our tools can seamlessly adapt, providing continuous improvements and enhancements to meet your ever-changing requirements.\n",
+            "cta": [
+              {
+                "_key": "dc13c288-d60e-4272-ae3d-ff679fcc476d",
+                "_type": "actionLink",
+                "label": "Learn more",
+                "url": "/"
+              }
+            ],
+            "hasBorder": true,
+            "heading": "Scalable Solutions",
+            "image": {
+              "src": "/images/f1026fcdccde3485090d05b0bab00cb486b85e13-860x460.jpg",
+              "dimensions": {
+                "width": 860,
+                "height": 460
+              },
+              "alt": "Alt text for the image"
+            }
+          },
+          {
+            "_key": "489a62b376f6",
+            "_type": "card",
+            "badge": {
+              "_type": "badge",
+              "label": "EMPOWER",
+              "theme": "secondary"
+            },
+            "body": "We understand that not everyone is a tech expert, which is why our platforms are designed with user-friendliness in mind. Our intuitive dashboards and simple navigation make it easy for both technical and non-technical users to harness the power of AI.\n",
+            "cta": [
+              {
+                "_key": "f25279b1-86c4-4026-9f06-dcd8ea71423e",
+                "_type": "actionLink",
+                "label": "Learn more",
+                "url": "/"
+              }
+            ],
+            "hasBorder": true,
+            "heading": "User-Friendly Interface",
+            "image": {
+              "src": "/images/10d4766279c02579a966a64d5637621d06b45a8e-860x460.jpg",
+              "dimensions": {
+                "width": 860,
+                "height": 460
+              },
+              "alt": "Alt text for the image"
+            }
+          }
+        ]
+      },
+      {
+        "_key": "7f66f079f806",
+        "_type": "logosSection",
+        "body": "Recognized excellence.\n",
+        "heading": "Award winning enterprises trust us",
+        "items": [
+          {
+            "src": "/images/96e816810930e158eeb4e642663ee9f58eea141a-130x144.svg",
+            "dimensions": {
+              "width": 130,
+              "height": 144
+            },
+            "alt": "Unilever logo",
+            "_key": "6c592f8b670f"
+          },
+          {
+            "src": "/images/896d340294f9c5e148c3ca5dfaf3834b9f180d0a-130x36.svg",
+            "dimensions": {
+              "width": 130,
+              "height": 36
+            },
+            "alt": "Riot Games logo",
+            "_key": "6d467745c169"
+          },
+          {
+            "src": "/images/a3c742bb96f6dfc06080505a3db8c111243e945a-130x129.svg",
+            "dimensions": {
+              "width": 130,
+              "height": 129
+            },
+            "alt": "Mattel",
+            "_key": "d275bbbf2c75"
+          },
+          {
+            "src": "/images/a2d60c063860268344e6fdd046fe08924cbdc37e-130x44.svg",
+            "dimensions": {
+              "width": 130,
+              "height": 44
+            },
+            "alt": "Google",
+            "_key": "43b920c01e8d"
+          },
+          {
+            "src": "/images/46deac5be661e5bfac7264103177733da41e586e-130x44.svg",
+            "dimensions": {
+              "width": 130,
+              "height": 44
+            },
+            "alt": "Peloton",
+            "_key": "e9f74ae9b5bb"
+          },
+          {
+            "src": "/images/614c043243626df26985cbcf6003da607eae5254-119x37.svg",
+            "dimensions": {
+              "width": 119,
+              "height": 37
+            },
+            "alt": "Twilio",
+            "_key": "738dbec7e06f"
+          }
+        ]
+      },
+      {
+        "_key": "6db39cf81e46",
+        "_type": "testimonialsSection",
+        "body": "Trusted by small and large businesses.\n",
+        "heading": "What our clients are saying",
+        "items": [
+          {
+            "_key": "cd67ad95-d224-4d39-9bbe-224401e7394b",
+            "_type": "testimonial",
+            "author": {
+              "_type": "person",
+              "_id": "lMC8MEWpxDQXIr8jKbBsuP",
+              "name": "Michael Richards",
+              "title": "Head of Operations",
+              "image": {
+                "src": "/images/7b2d8f96f337a4252d4c1a2dde7409daa1041940-400x400.jpg",
+                "dimensions": {
+                  "width": 400,
+                  "height": 400
+                },
+                "alt": "Alt text for the image"
+              },
+              "company": {
+                "_type": "company",
+                "_id": "lMC8MEWpxDQXIr8jKbBuMV",
+                "name": "Ipsum",
+                "logo": {
+                  "src": "/images/ed8a4b9b6f0583e106087e87595b0e2a3ecf9dd6-169x40.svg",
+                  "dimensions": {
+                    "width": 169,
+                    "height": 40
+                  },
+                  "alt": "Ipsum logo"
+                }
+              }
+            },
+            "hasBorder": true,
+            "quote": "\"The customer service team at AI Company is top-notch. They helped us every step of the way, and the results speak for themselves – our sales have increased by 50%!\"\n"
+          },
+          {
+            "_key": "90032205c51a",
+            "_type": "testimonial",
+            "author": {
+              "_type": "person",
+              "_id": "fdc1ae6e-2f0d-4821-8a47-60eeb3fbf40f",
+              "name": "Emily Davis",
+              "title": "CFO",
+              "image": {
+                "src": "/images/dfe01efe13cb0978351640fa81096e55826a9dd4-400x400.jpg",
+                "dimensions": {
+                  "width": 400,
+                  "height": 400
+                },
+                "alt": "Alt text for the image"
+              },
+              "company": {
+                "_type": "company",
+                "_id": "e69445e9-dbe1-4472-8b6e-7e9788f89d69",
+                "name": "Company name",
+                "logo": {
+                  "src": "/images/dc91ddc9e9608f3d545e5fa24ef82c6e53a8ede7-100x40.svg",
+                  "dimensions": {
+                    "width": 100,
+                    "height": 40
+                  },
+                  "alt": "Company logo"
+                }
+              }
+            },
+            "hasBorder": true,
+            "quote": "\"From the seamless integration to the exceptional results, AI Company Name has exceeded our expectations in every way. We highly recommend their AI solutions.\"\n",
+            "theme": "light"
+          },
+          {
+            "_key": "e2aaef0f-48af-4f95-9424-e8b0e2346ab0",
+            "_type": "testimonial",
+            "author": {
+              "_type": "person",
+              "_id": "8ysPwHyKiY2JsGjcIjQyYA",
+              "name": "Karen Lee",
+              "title": "Operations Manager",
+              "image": {
+                "src": "/images/a59661739578b6397f986a8752d66367ab4d869a-400x400.jpg",
+                "dimensions": {
+                  "width": 400,
+                  "height": 400
+                },
+                "alt": "Alt text for the image"
+              },
+              "company": {
+                "_type": "company",
+                "_id": "lMC8MEWpxDQXIr8jKbCXFf",
+                "name": "Company name",
+                "logo": {
+                  "src": "/images/b0bbca5e15dd7231941de4705401eafe56f9a7e4-176x40.svg",
+                  "dimensions": {
+                    "width": 176,
+                    "height": 40
+                  },
+                  "alt": "Company logo"
+                }
+              }
+            },
+            "hasBorder": true,
+            "quote": "\"The predictive maintenance tools from AI Company Name have saved us significant time and money by preventing equipment failures. It's an invaluable resource for our operations.\"\n",
+            "theme": "light"
+          },
+          {
+            "_key": "b2235d55-e6c6-4c65-84f1-e7463e4535e1",
+            "_type": "testimonial",
+            "author": {
+              "_type": "person",
+              "_id": "8ysPwHyKiY2JsGjcIjR0w8",
+              "name": "David Brown",
+              "title": "CEO",
+              "image": {
+                "src": "/images/28e82e941726ab9e48fbe3a2aaa1235cc7af2b51-400x400.jpg",
+                "dimensions": {
+                  "width": 400,
+                  "height": 400
+                },
+                "alt": "Alt text for the image"
+              },
+              "company": {
+                "_type": "company",
+                "_id": "lMC8MEWpxDQXIr8jKbCWUT",
+                "name": "Logo Ipsum",
+                "logo": {
+                  "src": "/images/10cdac73ea96ac7b0f264511377758bf5b92f9fc-105x40.svg",
+                  "dimensions": {
+                    "width": 105,
+                    "height": 40
+                  },
+                  "alt": "Logo Ipsum logo"
+                }
+              }
+            },
+            "hasBorder": true,
+            "quote": "\"The AI analytics platform has provided us with deep insights into our data, allowing us to make more informed decisions. It's like having a crystal ball for our business.\"\n"
+          }
+        ]
+      },
+      {
+        "_key": "1c05e2416c1a",
+        "_type": "ctaSection",
+        "backgroundImage": {
+          "_type": "backgroundImage",
+          "image": {
+            "src": "/images/e4c9473fc0ff7f3fa23dc3c43e185a1d2a6d3005-1400x600.jpg"
+          },
+          "opacity": 60
+        },
+        "cta": [
+          {
+            "_key": "2a4259bc-9f26-48c8-b690-dabf474a10e6",
+            "_type": "actionButton",
+            "label": "Request demo",
+            "theme": "primary",
+            "url": "/"
+          }
+        ],
+        "heading": "Ready to try AI Company?",
+        "theme": "dark",
+        "width": "inset"
+      }
+    ]
+  }
+]

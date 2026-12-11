@@ -1,20 +1,14 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
-import sanity from '@sanity/astro';
-import { sanityConfig } from './src/utils/sanity-client';
 
 // https://astro.build/config
 export default defineConfig({
-    image: {
-        domains: ['cdn.sanity.io']
-    },
-    integrations: [sanity(sanityConfig)],
+    // Plain static HTML output, suitable for any web host (e.g. Hostinger public_html).
+    output: 'static',
+    // Set SITE_URL to your real domain (e.g. https://example.com) for correct canonical/social links.
+    site: process.env.SITE_URL || 'https://example.com',
     vite: {
-        plugins: [tailwindcss()],
-        server: {
-            hmr: { path: '/vite-hmr/' },
-            allowedHosts: ['.netlify.app']
-        }
+        plugins: [tailwindcss()]
     },
     server: {
         port: 3000

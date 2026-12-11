@@ -1,22 +1,11 @@
-import { client } from '@utils/sanity-client';
-import { SECTIONS } from './blocks';
-
-const PAGE_QUERY_OBJ = `{
-  _id,
-  slug,
-  title,
-  metaTitle,
-  metaDescription,
-  "socialImage": {
-    "src": socialImage.asset->url
-  },
-  sections[] ${SECTIONS}
-}`;
+// Page content lives in src/content-data/pages.json (no CMS needed).
+// Images referenced there are served from the public/images folder.
+import pages from '../content-data/pages.json';
 
 export async function fetchData() {
-    return await client.fetch(`*[_type == "page"] ${PAGE_QUERY_OBJ}`);
+    return pages;
 }
 
 export async function getPageById(id) {
-    return await client.fetch(`*[_type == "page" && _id == "${id}"] ${PAGE_QUERY_OBJ}`);
+    return pages.filter((page) => page._id === id);
 }

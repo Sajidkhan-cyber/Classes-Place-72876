@@ -1,0 +1,62 @@
+# Builds the site and uploads it to Hostinger over SSH.
+# Runs on every push to main, or manually from the Actions tab ("Run workflow").
+#
+# Required repository secrets (Settings -> Secrets and variables -> Actions -> New repository secret):
+#   SSH_HOST         server IP or hostname
+#   SSH_PORT         SSH port (Hostinger uses 65002)
+#   SSH_USER         SSH username (e.g. u123456789)
+#   SSH_PRIVATE_KEY  private key whose public half is added in hPanel -> Advanced -> SSH Access
+#   REMOTE_PATH      folder to upload into, e.g. domains/yourdomain.com/public_html
+# Optional repository variable:
+#   SITE_URL         your live address, e.g. https://yourdomain.com
+
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+
+      - name: Set up SSH key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Upload site
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          REMOTE_PATH: ${{ secrets.REMOTE_PATH }}
+        run: |
+          test -n "$REMOTE_PATH" || { echo "REMOTE_PATH secret is not set"; exit 1; }
+          # Upload new/changed files. Old files on the server are left in place (no --delete),
+          # so nothing you put there by hand gets removed.
+          rsync -avz -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT" dist/ "$SSH_USER@$SSH_HOST:$REMOTE_PATH/"

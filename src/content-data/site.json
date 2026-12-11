@@ -1,0 +1,36 @@
+{
+  "_id": "427de992-8d59-40a3-af5f-2f83675af6c3",
+  "favicon": {
+    "src": "/images/ec7767b460433de44876ab30412bc81638d9b3e1-128x128.svg"
+  },
+  "header": {
+    "_type": "header",
+    "logo": {
+      "src": null,
+      "dimensions": null,
+      "alt": null
+    },
+    "navLinks": [
+      {
+        "_key": "c10fe5ec-6eb9-4ca7-81f4-9ba8a5a05053",
+        "_type": "actionButton",
+        "label": "Log in",
+        "theme": "accent",
+        "url": "/"
+      },
+      {
+        "_key": "b96887cc-9bfa-4aa5-935d-f35d55ad6dee",
+        "_type": "actionButton",
+        "label": "Sign up",
+        "theme": "primary",
+        "url": "/"
+      }
+    ],
+    "title": "AI Company"
+  },
+  "footer": {
+    "_type": "footer",
+    "text": "Company © 2024"
+  },
+  "titleSuffix": "Company"
+}

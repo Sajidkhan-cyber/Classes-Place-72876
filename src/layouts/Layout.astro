@@ -11,28 +11,31 @@ interface Props {
     addTitleSuffix?: boolean;
     description?: string;
     image?: CustomImage;
+    type?: 'website' | 'article';
+    publishedTime?: Date;
+    modifiedTime?: Date;
 }
 
-const { addTitleSuffix, description, image } = Astro.props;
+const { addTitleSuffix, description, image, type = 'website', publishedTime, modifiedTime } = Astro.props;
 
 const configData: SiteConfig = (await fetchData()) || {};
+const siteName = configData.titleSuffix || configData.header?.title;
 const titleSuffix = configData.titleSuffix && addTitleSuffix !== false ? configData.titleSuffix : undefined;
 const title = [Astro.props.title, titleSuffix].filter(Boolean).join(' | ');
-const resolvedImage = image?.src ? { src: new URL(image.src, Astro.site).toString() } : undefined;
-const canonicalURL = new URL(Astro.request.url, Astro.site);
+
+// Absolute URLs need the site address (SITE_URL). Without it, leave canonical and
+// social URLs out rather than pointing them at a placeholder domain.
+const site = Astro.site;
+const resolvedImage = image?.src && site ? { src: new URL(image.src, site).toString() } : undefined;
+const canonicalURL = site ? formatCanonicalURL(new URL(Astro.url.pathname, site)) : undefined;
 
 /**
- * Enforce some standard canonical URL formatting across the site.
+ * Canonical URLs are the page path with a trailing slash and no query string.
  */
-function formatCanonicalURL(url: string | URL) {
-    const path = url.toString();
-    const hasQueryParams = path.includes('?');
-    // If there are query params, make sure the URL has no trailing slash
-    if (hasQueryParams) {
-        path.replace(/\/?$/, '');
-    }
-    // otherwise, canonical URL always has a trailing slash
-    return path.replace(/\/?$/, hasQueryParams ? '' : '/');
+function formatCanonicalURL(url: URL) {
+    url.search = '';
+    url.hash = '';
+    return url.toString().replace(/\/?$/, '/');
 }
 ---
 
@@ -43,7 +46,6 @@ function formatCanonicalURL(url: string | URL) {
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <title>{title}</title>
-        <meta name="generator" content={Astro.generator} />
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,24 +54,28 @@ function formatCanonicalURL(url: string | URL) {
 
         <!-- Low Priority Global Metadata -->
         {configData.favicon?.src && <link rel="icon" type="image/svg+xml" href={configData.favicon.src} />}
-        <link rel="sitemap" href="/sitemap-index.xml" />
+        {site && <link rel="sitemap" href="/sitemap.xml" />}
 
         <!-- Page Metadata -->
-        <link rel="canonical" href={formatCanonicalURL(canonicalURL)} />
-        <meta name="description" content={description} />
+        {canonicalURL && <link rel="canonical" href={canonicalURL} />}
+        {description && <meta name="description" content={description} />}
 
         <!-- Open Graph / Facebook -->
-        <meta property="og:url" content={formatCanonicalURL(canonicalURL)} />
+        <meta property="og:type" content={type} />
+        {siteName && <meta property="og:site_name" content={siteName} />}
+        <meta property="og:locale" content="en_US" />
+        {canonicalURL && <meta property="og:url" content={canonicalURL} />}
         <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
+        {description && <meta property="og:description" content={description} />}
         {resolvedImage?.src && <meta property="og:image" content={resolvedImage.src} />}
+        {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+        {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
 
         <!-- X/Twitter -->
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content={formatCanonicalURL(canonicalURL)} />
-        <meta property="twitter:title" content={title} />
-        <meta property="twitter:description" content={description} />
-        {resolvedImage?.src && <meta property="twitter:image" content={resolvedImage.src} />}
+        <meta name="twitter:card" content={resolvedImage?.src ? 'summary_large_image' : 'summary'} />
+        <meta name="twitter:title" content={title} />
+        {description && <meta name="twitter:description" content={description} />}
+        {resolvedImage?.src && <meta name="twitter:image" content={resolvedImage.src} />}
     </head>
     <body class="antialiased">
         <Header {...configData.header} data-sb-field-path={`${configData._id}:header`} />

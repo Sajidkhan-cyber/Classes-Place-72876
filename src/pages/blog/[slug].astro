@@ -1,0 +1,39 @@
+---
+import { render } from 'astro:content';
+import Layout from '@layouts/Layout.astro';
+import { getPublishedPosts, formatDate } from '@data/posts';
+
+export async function getStaticPaths() {
+    const posts = await getPublishedPosts();
+    return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate, tags } = post.data;
+---
+
+<Layout title={title} description={description} type="article" publishedTime={pubDate} modifiedTime={updatedDate}>
+    <article class="w-full px-3 py-16 sm:px-6 sm:py-24" data-theme="light">
+        <div class="mx-auto max-w-3xl">
+            <a class="text-sm font-bold underline hover:no-underline" href="/blog/">All posts</a>
+            <h1 class="mt-6 text-4xl font-black sm:text-5xl text-balance">{title}</h1>
+            <p class="mt-4 text-sm opacity-70">
+                <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+                {updatedDate && <span> · Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></span>}
+            </p>
+            {
+                tags.length > 0 && (
+                    <ul class="mt-4 flex flex-wrap gap-2">
+                        {tags.map((tag) => (
+                            <li class="badge badge-outline">{tag}</li>
+                        ))}
+                    </ul>
+                )
+            }
+            <div class="post-body mt-10">
+                <Content />
+            </div>
+        </div>
+    </article>
+</Layout>

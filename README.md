@@ -4,7 +4,20 @@ A static Astro site. Content is stored in the repo, no CMS account is needed.
 
 ## Editing content
 
-- Page text, sections, buttons and images: `src/content-data/pages.json`
+- Blog posts: one Markdown file each in `src/content/posts/`. The file name is the address,
+  so `src/content/posts/my-post.md` appears at `/blog/my-post/`. Each file starts with:
+
+  ```md
+  ---
+  title: "Post title"
+  description: "One or two sentences for search results and the blog list."
+  pubDate: 2026-12-15
+  tags: ["AI", "Study tips"]
+  ---
+  ```
+
+  Add `draft: true` to keep a post off the site.
+- Homepage text, sections and buttons: `src/content-data/pages.json`
 - Header, footer, site title and favicon: `src/content-data/site.json`
 - Images: put files in `public/images/` and refer to them as `/images/<file>`
 
@@ -28,9 +41,14 @@ GitHub -> Settings -> Secrets and variables -> Actions:
 | `SSH_PORT` | `65002` |
 | `SSH_USER` | your `u...` username |
 | `SSH_PRIVATE_KEY` | private key; add its public key in hPanel -> SSH Access -> SSH keys |
-| `REMOTE_PATH` | `domains/yourdomain.com/public_html` |
+| `REMOTE_PATH` | a folder used only by this site, e.g. `domains/blog.yourdomain.com/public_html` |
 
-Optional variable `SITE_URL` (e.g. `https://yourdomain.com`) fixes canonical/social links.
+Also add the variable `SITE_URL` (Variables tab), set to the address the site is served from,
+e.g. `https://blog.yourdomain.com`. It is used for canonical links, social previews,
+`sitemap.xml` and `robots.txt`. The deploy stops if any of these settings is missing.
+
+Do not point `REMOTE_PATH` at a folder that already runs another site, such as a WordPress
+install, because this site's `index.html` can replace that site's homepage.
 
 ---
 

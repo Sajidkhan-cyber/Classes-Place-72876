@@ -23,7 +23,7 @@ const { id } = Astro.props;
 const pages = await getPageById(id);
 const page: Page = pages.length ? pages[0] : null;
 
-const { _id, title, sections, metaTitle, metaDescription, socialImage } = page || {};
+const { _id, title, sections, metaTitle, addTitleSuffix, metaDescription, socialImage } = page || {};
 
 const componentMap = {
     cardsSection: Cards,
@@ -36,7 +36,7 @@ const componentMap = {
 
 {
     page && (
-        <Layout title={metaTitle ?? title} description={metaDescription} image={socialImage}>
+        <Layout title={metaTitle ?? title} addTitleSuffix={addTitleSuffix} description={metaDescription} image={socialImage}>
             <div data-sb-object-id={_id}>
                 {sections?.length &&
                     sections.map((section, idx) => {

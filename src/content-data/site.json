@@ -1,7 +1,7 @@
 {
-  "_id": "427de992-8d59-40a3-af5f-2f83675af6c3",
+  "_id": "site-config",
   "favicon": {
-    "src": "/images/ec7767b460433de44876ab30412bc81638d9b3e1-128x128.svg"
+    "src": "/favicon.svg"
   },
   "header": {
     "_type": "header",
@@ -12,25 +12,24 @@
     },
     "navLinks": [
       {
-        "_key": "c10fe5ec-6eb9-4ca7-81f4-9ba8a5a05053",
-        "_type": "actionButton",
-        "label": "Log in",
-        "theme": "accent",
+        "_key": "nav-home",
+        "_type": "actionLink",
+        "label": "Home",
         "url": "/"
       },
       {
-        "_key": "b96887cc-9bfa-4aa5-935d-f35d55ad6dee",
+        "_key": "nav-blog",
         "_type": "actionButton",
-        "label": "Sign up",
+        "label": "Blog",
         "theme": "primary",
-        "url": "/"
+        "url": "/blog/"
       }
     ],
-    "title": "AI Company"
+    "title": "Classes Place"
   },
   "footer": {
     "_type": "footer",
-    "text": "Company © 2024"
+    "text": "© 2026 Classes Place. Free guides on AI tools, IT certifications and tech careers for students."
   },
-  "titleSuffix": "Company"
+  "titleSuffix": "Classes Place"
 }

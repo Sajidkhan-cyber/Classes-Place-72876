@@ -1,0 +1,42 @@
+---
+import Layout from '@layouts/Layout.astro';
+import { getPublishedPosts, formatDate } from '@data/posts';
+
+const posts = await getPublishedPosts();
+---
+
+<Layout
+    title="Blog"
+    description="Study plans, certification guides and AI study tips for students and self-learners, from Classes Place."
+>
+    <section class="w-full px-3 py-16 sm:px-6 sm:py-24" data-theme="light">
+        <div class="mx-auto max-w-3xl">
+            <h1 class="text-4xl font-black sm:text-5xl text-balance">Blog</h1>
+            <p class="mt-4 text-lg">Practical guides on IT certifications, tech careers and studying with AI.</p>
+            <ul class="mt-12 grid gap-8">
+                {
+                    posts.map((post) => (
+                        <li class="card card-border">
+                            <div class="card-body gap-3">
+                                <time class="text-sm opacity-70" datetime={post.data.pubDate.toISOString()}>
+                                    {formatDate(post.data.pubDate)}
+                                </time>
+                                <h2 class="card-title text-2xl font-black">
+                                    <a class="hover:underline" href={`/blog/${post.id}/`}>
+                                        {post.data.title}
+                                    </a>
+                                </h2>
+                                <p>{post.data.description}</p>
+                                <div class="card-actions">
+                                    <a class="font-bold underline hover:no-underline" href={`/blog/${post.id}/`}>
+                                        Read the guide
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+    </section>
+</Layout>
